@@ -1,0 +1,7 @@
+@font-face {
+  font-family: 'Bungee';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/vendor/bungee.ttf') format('truetype');
+}

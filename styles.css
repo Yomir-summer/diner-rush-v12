@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: '汉仪正圆-45简';
+  src: url('/fonts/汉仪正圆-45简.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: '汉仪正圆-35简';
+  src: url('/fonts/汉仪正圆-35简.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --splat-yellow: #E6FF00;
+  --splat-purple: #603BFF;
+  --splat-cyan: #00E5FF;
+  --splat-orange: #FF6B00;
+  --splat-dark: #1A1A1A;
+  --splat-ink: #2D2D2D;
+  --splat-bg: #121212;
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #000;
+  color: #f0f0f0;
+}
+body {
+  font-family: '汉仪正圆-45简', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+#root {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--splat-bg);
+}
+.font-game {
+  font-family: 'Bungee', cursive;
+}
+.font-street {
+  font-family: '汉仪正圆-45简', sans-serif;
+}
+.font-block {
+  font-family: '汉仪正圆-45简', sans-serif;
+}
+canvas {
+  display: block;
+}
+
+/* Splatlands Chic Animations */
+@keyframes splat-float {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+}
+.animate-float {
+  animation: splat-float 3s ease-in-out infinite;
+}
+
+@keyframes splat-pop {
+  0% { transform: scale(0.8) rotate(-5deg); opacity: 0; }
+  70% { transform: scale(1.1) rotate(2deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); }
+}
+.animate-pop { animation: splat-pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+
+.splat-panel {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  position: relative;
+  overflow: visible;
+}
+
+.splat-panel::after {
+  content: none;
+}
+
+.splat-button {
+  background-image: url("/UI/primary-btn-texture.png");
+  background-size: cover;
+  background-position: center;
+  background-color: transparent !important;
+  color: var(--splat-dark);
+  border: none;
+  box-shadow: none;
+  transition: all 0.1s ease;
+  cursor: pointer;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+.splat-button:hover {
+  transform: translate(-2px, -2px) scale(1.05);
+  box-shadow: none;
+}
+.splat-button:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+/* 二级按钮样式 - 使用贴图背景 */
+.splat-button-secondary {
+  background-image: url("/UI/secondary-btn-texture.png");
+  background-size: cover;
+  background-position: center;
+  background-color: transparent !important;
+  color: white;
+  border: none;
+  box-shadow: none;
+  transition: all 0.1s ease;
+  cursor: pointer;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+.splat-button-secondary:hover {
+  transform: translate(-2px, -2px) scale(1.05);
+  box-shadow: none;
+}
+.splat-button-secondary:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.graffiti-text {
+  text-shadow: none;
+}
+
+@keyframes splat-bounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05) rotate(1deg); }
+}
+.animate-playful {
+  animation: splat-bounce 1.5s ease-in-out infinite;
+}
+
+/* 温和弹跳动效：幅度更小，速度更慢 */
+@keyframes soft-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.animate-soft-bounce {
+  animation: soft-bounce 2.2s ease-in-out infinite;
+}
