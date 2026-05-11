@@ -15,9 +15,6 @@
       "dest": "/index.html"
     }
   ],
-  "functions": {
-    "nodeVersion": "18.x"
-  },
   "env": {
     "NODE_ENV": "production"
   }
